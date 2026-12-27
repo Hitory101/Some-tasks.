@@ -1,0 +1,178 @@
+// Набор заданий 1 
+// Задание 1. Анкета пользователя
+
+using System;
+namespace Курс_обучение
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            string name = "Алексей";
+            int age = 17;
+            double height = 1.78;
+            bool isStudent = true;
+            Console.WriteLine("Имя: {0}", name);
+            Console.WriteLine("Возраст: {0}", age);
+            Console.WriteLine("Рост: {0}", height);
+            Console.WriteLine("Студент: {0}", isStudent);
+
+        }
+    }
+}
+
+//  Задание 2. Магазин 
+// Необходимо создать переменные:
+// - Название товара.
+// - Стоимость одного товара.
+// - Количество приобретённых товаров.
+// - Общая стоимость покупки.
+
+using System;
+using System.Runtime.ConstrainedExecution;
+namespace Курс_обучение
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            string name = "Товар";
+            double price = 1500;
+            int quantity = 2;
+            Console.WriteLine("Товар: {0}", name);
+            Console.WriteLine("Цена: {0}", price);
+            Console.WriteLine("Количество: {0}", quantity);
+            Console.WriteLine("Финальная стоимость: {0}", price * quantity);
+
+
+        }
+    }
+}
+
+// Задание 3. Геометрический помощник
+// Создать программу для вычисления площади и периметра прямоугольника.
+// Пользователь задаёт две переменные:
+// - Длина прямоугольника.
+// - Ширина прямоугольника.
+// Программа должна вычислить:
+// 1. Площадь.
+// 2. Периметр.
+
+using System;
+using System.Runtime.ConstrainedExecution;
+namespace Курс_обучение
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            byte a = 0;
+            byte b = 0;
+            a = byte.Parse(Console.ReadLine());
+            b = byte.Parse(Console.ReadLine());
+            Console.WriteLine("Площадь: {0}", a * b);
+
+            int c = 0;
+            int d = 0;
+            c = int.Parse(Console.ReadLine());
+            d = int.Parse(Console.ReadLine());
+            Console.WriteLine("Периметр: {0}", 2 * (c + d));
+
+
+
+        }
+    }
+}
+
+// Задание 4. Конвертер времени
+using System;
+using System.Runtime.ConstrainedExecution;
+using System.Xml;
+namespace Курс_обучение
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+          double minutes = 0;
+          minutes = double.Parse(Console.ReadLine());
+          Console.WriteLine("Часы: {0}", minutes / 60);
+          Console.WriteLine("Осталось минут: {0}", minutes % 60);
+
+
+
+        }
+    }
+}
+// Задание 5. Семейный бюджет
+// Задача — вычислить общую сумму расходов.
+
+using System;
+using System.Runtime.ConstrainedExecution;
+using System.Xml;
+namespace Курс_обучение
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            int ForFood = 0;
+            int ForFlat = 0;
+            int ForTransport = 0;
+            int ForEntertainment = 0;
+            const int FullSum = 15000;
+            Console.WriteLine("Введите расходы на еду:");
+            ForFood = int.Parse(Console.ReadLine());
+            Console.WriteLine("Введите расходы на аренду:");
+            ForFlat = int.Parse(Console.ReadLine());
+            Console.WriteLine("Введите расходы на транспорт:");
+            ForTransport = int.Parse(Console.ReadLine());
+            Console.WriteLine("Введите расходы на развлечения:");
+            ForEntertainment = int.Parse(Console.ReadLine());
+            Console.WriteLine("Общий расход: {0}", ForFood + ForFlat + ForTransport + ForEntertainment);
+            if (ForFood + ForFlat + ForTransport + ForEntertainment > FullSum)
+            {
+                Console.WriteLine("Вы превысили лимит расходов!");
+            }
+            else
+            {
+                Console.WriteLine("Вы уложились в лимит расходов.");
+
+            }
+            Console.WriteLine("Средний расход на еду: {0}", ForFood  / 4);
+            Console.WriteLine("Средний расход на аренду: {0}", ForFlat / 4);
+            Console.WriteLine("Средний расход на транспорт: {0}", ForTransport / 4);
+            Console.WriteLine("Средний расход на развлечения: {0}", ForEntertainment / 4);
+        }
+    }
+}
+
+// Задание 6. Мини-калькулятор
+using System;
+using System.Runtime.ConstrainedExecution;
+using System.Xml;
+namespace Курс_обучение
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Введите значение:");
+            double First = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Введите второе значение:");
+            double Second = Convert.ToDouble(Console.ReadLine());
+            Console.WriteLine("Введите операцию (+, -, *, /):");
+            string operation = Console.ReadLine();
+            double result;
+            result = operation switch
+            {
+                "+" => First + Second,
+                "-" => First - Second,
+                "*" => First * Second,
+                "/" => Second != 0 ? First / Second : throw new DivideByZeroException("Деление на ноль невозможно"),
+                _ => throw new InvalidOperationException("Недопустимая операция")
+            };
+            Console.WriteLine($"Результат: {result}");
+        }
+    }
+}
