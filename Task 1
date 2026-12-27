@@ -1,0 +1,48 @@
+// Задание 1. Список покупок
+// Темы: List<T>, foreach, if/else, ввод данных.
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Введите название товара: ");
+            string productName = Console.ReadLine();
+            if (string.IsNullOrEmpty(productName))
+            {
+                Console.WriteLine("Вы не ввели название товара. Попробуйте снова.");
+                return;
+            }
+           
+
+            List <string> names = new List<string>();
+            names.Add(Console.ReadLine());
+            names.Add(Console.ReadLine());
+            names.Add(Console.ReadLine());
+            names.Add(Console.ReadLine());
+            names.Add(Console.ReadLine());
+
+            foreach (string el in names)
+            {
+                Console.WriteLine("Список товаров: " + el);
+            }
+
+
+            Console.WriteLine("Введите название товара: ");
+
+           
+
+            if (!names.Contains(productName))
+            {
+                Console.WriteLine("Товар найден" + productName);
+
+            }
+            else
+            {
+                Console.WriteLine("Товар не найден");
+            }
+            Console.WriteLine("Количество товаров: " + names.Count);
+        }
+    }
+}
+
+
